@@ -1,6 +1,11 @@
 CREATE DATABASE najottalim;
 \c najottalim
 
+
+
+
+
+
 CREATE TABLE home_page (
   id BIGSERIAL PRIMARY KEY ,
   title VARCHAR(200) ,
@@ -488,3 +493,12 @@ SELECT * FROM ai_coding;
 
 
 
+CREATE TABLE users(
+  id BIGSERIAL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(145) NOT NULL,
+  password VARCHAR(299) NOT NULL
+);
+INSERT INTO users(name, email, password)VALUES(
+  'Aziz', 'Malikov005@gmail.com', 'lazizz0022'
+);

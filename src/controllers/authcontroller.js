@@ -2,7 +2,8 @@ import { generateToken } from "../../utils/jwt.js"
 import { pool } from "../config/db.js";
 class AuthController {
     async login(req, res) {
-        const { email, password } = req.body
+        const { email, password } = req.body;
+        const file = req.file;
 
         const result = await pool.query('SELECT * FROM users WHERE email = $1', [email])
 
@@ -16,12 +17,18 @@ class AuthController {
             })
         };
 
-        const token = generateToken({ id: user.id, email: user.email })
+        const token = generateToken({ id: user.id, email: user.email });
+        const fileurl= file ? `/uploads/${file.filename}` : null;
 
         return res.status(200).json({
             success: true,
             message: "Tizimga kirdingiz",
-            token
+            token,
+            user: {
+                id: user.id,
+                email: user.email,
+                avatar: fileurl
+            }
         })
     }
 
